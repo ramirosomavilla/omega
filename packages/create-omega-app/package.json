@@ -1,6 +1,7 @@
 {
   "name": "create-omega-app",
   "private": true,
+  "license": "FSL-1.1-MIT",
   "version": "0.0.0",
   "description": "Agent-driven installer for new Omega projects.",
   "type": "module"

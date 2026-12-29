@@ -11,6 +11,12 @@ No. You need to explain what you want and check whether the result matches. Omeg
 
 Yes. It lives in your GitHub account and runs on your host. If you stop using Omega, the app keeps working: it is a standard Next.js app.
 
+<details class="tech"><summary>Technical details</summary>
+
+The project template is MIT licensed, so your app carries no restrictions from Omega. Omega itself (CLI, MCP server, installer) uses the Functional Source License (FSL-1.1-MIT): you can use it for any purpose, including commercial apps, except to build a product that competes with Omega. Each release becomes MIT two years after it ships.
+
+</details>
+
 ## What does it cost?
 
 Omega is free. You pay for what you use from each service: your AI agent, your host and your domain. A small app usually fits in free tiers or on an inexpensive server.

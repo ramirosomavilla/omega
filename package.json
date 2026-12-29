@@ -1,6 +1,7 @@
 {
   "name": "omega-monorepo",
   "private": true,
+  "license": "FSL-1.1-MIT",
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "build": "pnpm -r build",
