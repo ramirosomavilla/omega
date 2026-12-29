@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omega</title>
+<meta name="claude:search" content="Landing page for Omega, a framework for building and shipping web apps by talking to an AI agent. An animated panel shows a change moving from request to verified to live, followed by what Omega handles, the one message that starts a project, and supported agents and hosts. Minimal black and white design with large type, like a developer tool homepage.">
+<meta name="description" content="Omega is a framework for building and shipping web apps by talking to an AI agent. It keeps context, verifies every change and ships it to your own URL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#ededed);--mute:light-dark(#6f6f6f,#9a9a9a);
+  --line:light-dark(#e9e9e9,#232323);--soft:light-dark(#fafafa,#111111);
+  --sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(20px,4vw)}
+
+header .wrap{height:64px;display:flex;align-items:center;gap:28px}
+.brand{font-weight:600;font-size:18px;letter-spacing:-.02em}
+header nav{margin-left:auto;display:flex;align-items:center;gap:28px;font-size:15px;color:var(--mute)}
+header nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid var(--line);color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+header .btn{min-height:36px;padding:0 14px}
+
+.hero{padding-top:clamp(56px,9vw,120px);padding-bottom:clamp(40px,5vw,64px)}
+.status{font-size:14px;color:var(--mute);margin:0 0 28px}
+.status a{border-bottom:1px solid var(--line)}
+.status a:hover{border-color:var(--ink);color:var(--ink)}
+h1{font-size:clamp(44px,7.4vw,92px);line-height:1;font-weight:600;letter-spacing:-.045em;margin:0;max-width:12ch}
+.sub{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--mute);max-width:34em;margin:28px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* The lifecycle panel */
+.machine{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:clamp(72px,10vw,140px)}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stage{padding:16px 18px 18px;font-size:14px;color:var(--mute);position:relative;transition:color .3s}
+.stage+.stage{border-left:1px solid var(--line)}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.stage.done,.stage.now{color:var(--ink)}
+.stage.done::after{transform:scaleX(1)}
+.stage.now::after{transform:scaleX(.5)}
+.stage i{display:block;font-style:normal;font:12px var(--mono);color:var(--mute);margin-bottom:6px}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:340px}
+.ask{padding:clamp(24px,3vw,40px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.ask small{font-size:13px;color:var(--mute)}
+.ask p{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.25;letter-spacing:-.02em;font-weight:500}
+.ask .reply{margin-top:auto;font-size:15px;color:var(--mute);min-height:48px}
+.log{margin:0;padding:clamp(24px,3vw,40px);background:var(--soft);font:14px/2 var(--mono);list-style:none;overflow-x:auto}
+.log li{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:16px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.log li.in{opacity:1;transform:none}
+.log b{font-weight:400;color:var(--mute)}
+.log em{font-style:normal;color:var(--mute)}
+.log .live span{justify-self:start;border-bottom:1px solid var(--ink)}
+
+section{padding:clamp(64px,8vw,112px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(32px,4.2vw,52px);line-height:1.05;font-weight:600;letter-spacing:-.035em;margin:0 0 clamp(36px,5vw,64px);max-width:18ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.grid div{border-top:1px solid var(--line);padding:22px 0 36px}
+.grid h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+.grid p{margin:0;color:var(--mute);font-size:16px}
+
+.start{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}
+.prompt{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.prompt pre{margin:0;padding:28px 28px 24px;font:15px/1.75 var(--mono);white-space:pre-wrap}
+.prompt button{position:absolute;top:10px;right:10px;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:13px;color:var(--mute)}
+.prompt button:hover{color:var(--ink);border-color:var(--ink)}
+.start ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.start li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.start li::before{content:counter(n);font:14px var(--mono);color:var(--mute);padding-top:2px}
+.start li span{color:var(--mute)}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.two h3{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 12px}
+.two ul{list-style:none;margin:0;padding:0}
+.two li{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;padding:10px 0;border-top:1px solid var(--line)}
+.two li small{font-size:15px;color:var(--mute);letter-spacing:0;margin-left:10px}
+
+.end{text-align:left}
+.end h2{margin-bottom:28px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:28px;padding-bottom:40px;font-size:14px;color:var(--mute)}
+footer a:hover{color:var(--ink)}
+footer span{margin-left:auto}
+
+@media(max-width:860px){
+  .stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stage:nth-child(4){border-left:0}
+  .stage:nth-child(-n+3){border-bottom:1px solid var(--line)}
+  .body{grid-template-columns:minmax(0,1fr)}
+  .ask{border-right:0;border-bottom:1px solid var(--line)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .start,.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  header nav a:not(.btn){display:none}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .log li{grid-template-columns:64px minmax(0,1fr)}
+  .log em{display:none}
+  .log li{white-space:normal;line-height:1.5;padding:5px 0}
+  footer span{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">Omega</a>
+    <nav>
+      <a href="docs/index.html#how-it-works">How it works</a>
+      <a href="docs/index.html">Docs</a>
+      <a class="btn dark" href="docs/index.html#quickstart">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="status">Omega 0.1 is in design. <a href="docs/index.html#roadmap">Read the roadmap</a></p>
+    <h1>Build web apps by talking to an AI agent.</h1>
+    <p class="sub">Omega is the framework underneath. It keeps the agent's context, verifies every change against what you asked for, and ships it to your own URL. No code to read, no servers to configure.</p>
+    <div class="cta">
+      <a class="btn dark" href="docs/index.html#quickstart">Get started</a>
+      <a class="btn" href="docs/index.html#how-it-works">How it works</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="machine" aria-label="Example: one change moving from request to live">
+      <div class="stages" id="stages"></div>
+      <div class="body">
+        <div class="ask">
+          <small>You</small>
+          <p id="ask"></p>
+          <div class="reply" id="reply"></div>
+        </div>
+        <ol class="log" id="log"></ol>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>The agent writes the code. Omega does everything that must not fail.</h2>
+      <div class="grid">
+        <div><h3>Context</h3><p>What the app is, who it is for and every decision made so far, kept in plain files any agent can read.</p></div>
+        <div><h3>Verification</h3><p>You approve criteria in plain language. Omega turns them into browser tests and reruns all of them on every change.</p></div>
+        <div><h3>Previews</h3><p>Every change gets its own URL and its own test database, so you can look before anything goes live.</p></div>
+        <div><h3>Production</h3><p>Say "publish it". Omega ships, checks the live URL, and rolls back on its own if something fails.</p></div>
+        <div><h3>Guardrails</h3><p>No unverified releases, no secrets in code, no deleted data without a backup. Enforced outside the agent.</p></div>
+        <div><h3>Ownership</h3><p>Your repository, your host, your domain. Under the hood it is a standard Next.js app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Start with one message.</h2>
+      <div class="start">
+        <div class="prompt">
+          <button type="button" id="copy">Copy</button>
+          <pre id="msg">Set up a new Omega app for me in this folder.
+Run `npx create-omega-app@latest .` and follow the instructions it prints.
+I'm not technical: explain each step simply and ask me before anything that costs money.</pre>
+        </div>
+        <ol>
+          <li><div>Paste it into your agent. <span>Desktop or web is enough.</span></div></li>
+          <li><div>Answer a few questions. <span>What you are building, and for whom.</span></div></li>
+          <li><div>Click "Authorize" twice. <span>Once for GitHub, once for your host.</span></div></li>
+          <li><div>Get your URL. <span>Verified and live.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <h3>Any agent</h3>
+        <ul><li>Claude Code</li><li>Codex</li><li>Cursor</li><li>Gemini CLI</li><li>Others<small>anything that reads AGENTS.md</small></li></ul>
+      </div>
+      <div>
+        <h3>Any host</h3>
+        <ul><li>Vercel</li><li>Docker<small>on your own server</small></li><li>Docker<small>on any platform</small></li><li>Fly.io, Railway, Render<small>planned</small></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2>Your idea, at your own URL.</h2>
+      <div class="cta"><a class="btn dark" href="docs/index.html#quickstart">Get started</a><a class="btn" href="docs/index.html">Read the docs</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="docs/index.html">Docs</a>
+    <a href="docs/index.html#roadmap">Roadmap</a>
+    <a href="docs/index.html#faq">FAQ</a>
+    <span>Omega 0.1, in design</span>
+  </div>
+</footer>
+
+<script>
+{
+  const STAGES = ['Request', 'Criteria', 'Code', 'Verify', 'Preview', 'Live'];
+  const RUNS = [
+    {
+      ask: 'Add a contact form so people can message me.',
+      lines: [
+        [1, 'criteria', '4 approved by you', ''],
+        [2, 'code', '3 files changed', 'change/contact-form'],
+        [3, 'verify', 'build passed', ''],
+        [3, 'verify', 'criteria 4 of 4 passed', ''],
+        [3, 'verify', '11 earlier criteria still pass', ''],
+        [4, 'preview', 'contact.preview.yoga-booking.com', ''],
+        [5, 'live', 'yoga-booking.com', 'checked'],
+      ],
+      reply: 'Live. The contact form passed all checks.',
+    },
+    {
+      ask: 'Let students join a waitlist when a class is full.',
+      lines: [
+        [1, 'criteria', '5 approved by you', ''],
+        [2, 'code', '6 files changed', 'change/waitlist'],
+        [2, 'data', 'new table: waitlist', 'migration'],
+        [3, 'verify', 'build passed', ''],
+        [3, 'verify', 'criteria 5 of 5 passed', ''],
+        [3, 'verify', '15 earlier criteria still pass', ''],
+        [4, 'preview', 'waitlist.preview.yoga-booking.com', ''],
+        [5, 'live', 'yoga-booking.com', 'checked'],
+      ],
+      reply: 'Live. Full classes now show a waitlist button.',
+    },
+    {
+      ask: 'Make the schedule easier to read on phones.',
+      lines: [
+        [1, 'criteria', '3 approved by you', ''],
+        [2, 'code', '2 files changed', 'change/mobile-schedule'],
+        [3, 'verify', 'build passed', ''],
+        [3, 'verify', 'criteria 3 of 3 passed', ''],
+        [3, 'verify', '20 earlier criteria still pass', ''],
+        [4, 'preview', 'screenshots at 1280 and 390 px', ''],
+        [5, 'live', 'yoga-booking.com', 'checked'],
+      ],
+      reply: 'Live. Screenshots are in the preview.',
+    },
+  ];
+
+  const stagesEl = document.getElementById('stages');
+  const askEl = document.getElementById('ask');
+  const replyEl = document.getElementById('reply');
+  const logEl = document.getElementById('log');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  stagesEl.innerHTML = STAGES.map((s, i) => `<div class="stage"><i>${i + 1}</i>${s}</div>`).join('');
+  const stageEls = [...stagesEl.children];
+
+  function setStage(n) {
+    stageEls.forEach((el, i) => {
+      el.classList.toggle('done', i < n);
+      el.classList.toggle('now', i === n);
+    });
+  }
+
+  function draw(run) {
+    askEl.textContent = run.ask;
+    logEl.innerHTML = run.lines.map(([, k, v, note]) =>
+      `<li class="${k === 'live' ? 'live' : ''}"><b>${esc(k)}</b><span>${esc(v)}</span><em>${esc(note)}</em></li>`
+    ).join('');
+    return [...logEl.children];
+  }
+
+  if (reduce) {
+    const run = RUNS[0];
+    draw(run).forEach((li) => li.classList.add('in'));
+    setStage(6);
+    replyEl.textContent = run.reply;
+  } else {
+    let r = 0;
+    const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    (async function loop() {
+      for (;;) {
+        const run = RUNS[r++ % RUNS.length];
+        const items = draw(run);
+        replyEl.textContent = '';
+        setStage(0);
+        await wait(1400);
+        for (let i = 0; i < items.length; i++) {
+          setStage(run.lines[i][0]);
+          await wait(i === 0 ? 500 : 650);
+          items[i].classList.add('in');
+        }
+        setStage(6);
+        replyEl.textContent = run.reply;
+        await wait(3800);
+      }
+    })();
+  }
+
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', () => {
+    navigator.clipboard.writeText(document.getElementById('msg').textContent)
+      .then(() => { copy.textContent = 'Copied'; })
+      .catch(() => { copy.textContent = 'Copy failed'; })
+      .finally(() => setTimeout(() => { copy.textContent = 'Copy'; }, 1500));
+  });
+}
+</script>
+</body>
+</html>

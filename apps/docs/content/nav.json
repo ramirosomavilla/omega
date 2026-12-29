@@ -1,0 +1,7 @@
+[
+  { "title": "Getting started", "pages": ["introduction", "quickstart", "how-it-works"] },
+  { "title": "Guides", "pages": ["talking-to-your-agent", "your-first-change", "custom-domain"] },
+  { "title": "Concepts", "pages": ["context", "verification", "environments", "hosting", "guardrails", "agents"] },
+  { "title": "Reference", "pages": ["cli", "mcp", "project-structure", "configuration"] },
+  { "title": "More", "pages": ["faq", "roadmap"] }
+]
