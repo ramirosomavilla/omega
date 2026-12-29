@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 
 header{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:20px;padding:0 24px;background:var(--bg);border-bottom:1px solid var(--line)}
 .home{font-weight:600;text-decoration:none}
-.home span{color:var(--mute);font-weight:400;margin-left:6px}
+.home.sec{color:var(--mute);font-weight:400;margin-left:-12px}
 .find{margin-left:auto;display:flex;align-items:center;gap:24px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:6px;color:var(--mute);font-size:14px}
 .find kbd{font:12px var(--mono)}
 .menu{display:none;min-height:44px;font-size:14px}
@@ -114,7 +114,7 @@ dialog input{width:100%;border:0;border-bottom:1px solid var(--line);background:
 </head>
 <body>
 <header>
-  <a class="home" href="#introduction">Omega<span>Docs</span></a>
+  <a class="home" href="../index.html">Omega</a><a class="home sec" href="#introduction">Docs</a>
   <button class="find" id="find" type="button">Search<kbd>⌘K</kbd></button>
   <button class="menu" id="menu" type="button" aria-expanded="false">Menu</button>
 </header>

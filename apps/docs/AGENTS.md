@@ -1,6 +1,6 @@
 # Omega docs: agent guide
 
-Documentation site for Omega. All content is in English.
+Omega's website: a landing page (`site/landing.html`, served at `/`) and the documentation (`content/` + `site/template.html`, served at `/docs/`). All content is in English. Deployed to Vercel: every push to `main` updates production and every pull request gets a preview.
 
 ## Adding or editing a page
 1. Create or edit `content/<slug>.md` with `title` and `description` frontmatter.
@@ -15,4 +15,5 @@ Documentation site for Omega. All content is in English.
 - Prefer plain Markdown (lists, numbered steps, tables). The only custom block is `.transcript` for example conversations (`<p><b>You</b>…</p>`).
 
 ## Design rules
-- Neutral and minimal: system fonts, black, white and greys, 1px rules. No accent colors, gradients, shadows, cards, badges or icons.
+- Neutral and minimal: black, white and greys, 1px rules. No accent colors, gradients, glows, cards, badges or icons.
+- Docs use system fonts. The landing uses Geist and Geist Mono; its one motion piece is the lifecycle panel, and it shows a static final state under reduced motion.

@@ -1,6 +1,7 @@
-// Builds the docs: content/*.md + site/template.html -> dist/index.html
+// Builds the site: site/landing.html -> dist/index.html,
+// content/*.md + site/template.html -> dist/docs/index.html
 // Usage: node scripts/build.mjs [--watch]
-import { readFileSync, writeFileSync, mkdirSync, watch } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, watch } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
@@ -8,7 +9,8 @@ import hljs from 'highlight.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const contentDir = join(root, 'content');
-const outFile = join(root, 'dist', 'index.html');
+const dist = join(root, 'dist');
+const outFile = join(dist, 'docs', 'index.html');
 
 const slugify = (s) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -79,9 +81,11 @@ function build() {
   }
   const data = JSON.stringify({ nav, pages }).replace(/</g, '\\u003c');
   const template = readFileSync(join(root, 'site', 'template.html'), 'utf8');
+  rmSync(dist, { recursive: true, force: true });
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, template.replace('/*__DOCS__*/null', data));
-  console.log(`Built ${pages.length} pages -> dist/index.html`);
+  copyFileSync(join(root, 'site', 'landing.html'), join(dist, 'index.html'));
+  console.log(`Built landing -> dist/index.html, ${pages.length} pages -> dist/docs/index.html`);
 }
 
 build();
