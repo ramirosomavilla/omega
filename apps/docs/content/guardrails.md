@@ -7,6 +7,19 @@ description: What Omega does not allow, for you or the agent, so nothing breaks 
 
 Agents make mistakes. Omega assumes they will and puts guardrails where a mistake would be expensive. The guardrails do not depend on the agent behaving well: they sit where the agent cannot bypass them.
 
+## Autonomy depends on reversibility
+
+The agent does not ask permission for what can be undone. It asks only for what cannot, or for what costs money.
+
+| The agent does on its own | The agent asks you first |
+|---|---|
+| Writing and changing code | Publishing to production |
+| Creating changes and previews | Deleting real data |
+| Running verification and fixing failures | Spending money |
+| Undoing a change that has not been published | Anything outside what you asked for |
+
+If the agent sees something else worth changing, it proposes it as a separate change. It never slips it into the current one.
+
 ## What is blocked
 
 | Action | Reason | What happens instead |

@@ -34,6 +34,16 @@ Criteria live in `criteria/`, one file per change, in plain language:
 - After sending, the page shows "Thanks, we'll get back to you."
 ```
 
+## Evidence, not promises
+
+The agent never just says "it works". With every change it shows you:
+
+- Which criteria passed, one by one.
+- Before and after screenshots, on desktop and mobile.
+- The preview link, to try it yourself.
+
+At any moment, `omega status` tells you where each change stands: in progress, verified, in preview, published or undone.
+
 ## When something fails
 
 1. The agent reads the error, fixes it and verifies again, up to three times.

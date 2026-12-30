@@ -26,6 +26,7 @@ You do not need to know what Git, a deploy or a database is. If you later bring 
 
 ## Principles
 
+- **High trust.** The agent works freely because everything it does is verified, previewed and reversible. You trust the system, not the agent.
 - **The agent creates, Omega guarantees.** Creative work is done by the agent. Work that must not fail (branches, verification, deploys, rollbacks) is done by Omega, the same way every time.
 - **Nothing ships unverified.** No change reaches production without passing the criteria you approved.
 - **Any agent.** The rules live in Omega, not in a specific agent. Switch agents whenever you want.
