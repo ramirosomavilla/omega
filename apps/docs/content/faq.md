@@ -23,7 +23,7 @@ Omega is free. You pay for what you use from each service: your AI agent, your h
 
 ## What if production breaks?
 
-Omega tests the app after every release and rolls back automatically if something fails. You can also say "undo the last release" at any time.
+Omega tests the app after every release. If something fails, the agent tells you what happened and proposes a fix or undoing that change. Nothing is undone without your approval, and undoing one change never takes others with it.
 
 ## Can I bring in a developer?
 

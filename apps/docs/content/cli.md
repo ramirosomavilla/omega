@@ -24,8 +24,8 @@ description: The omega commands. The agent runs these; you do not need to.
 | `omega change ready` | Push the change and open its preview |
 | `omega change discard` | Delete the change and its preview |
 | `omega verify [--preview]` | Run the verification layers |
-| `omega publish` | Ship a verified change to production |
-| `omega undo` | Return production to the previous version |
+| `omega publish` | Ship one verified change to production |
+| `omega undo <change>` | Remove one published change from production, as a new change |
 
 ## Context, secrets and domains
 

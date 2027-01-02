@@ -35,7 +35,7 @@ With the report you get a preview URL and screenshots on desktop and mobile. The
 
 ## Publishing
 
-If you like it, say "publish it". Omega ships the change, tests the live URL again, and confirms. If that last test fails, it rolls back to the previous version and tells you.
+If you like it, say "publish it". Omega ships the change, tests the live URL again, and confirms. If that last test fails, the agent tells you what happened and proposes a fix or undoing the change.
 
 ## What was recorded
 

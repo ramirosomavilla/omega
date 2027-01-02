@@ -13,7 +13,7 @@ The agent understands plain requests and turns them into Omega actions.
 | Change something | "Add a WhatsApp button" | Criteria, code, verification, preview |
 | Check progress | "How is the app doing?" | Open changes and the latest release |
 | Publish | "Publish it" | The approved change goes live |
-| Go back | "Undo the last release" | Production returns to the previous version |
+| Go back | "Undo the contact form" | That change leaves production; the rest stays |
 | Understand a decision | "Why are bookings per day?" | The agent looks it up in the decision log |
 
 If your agent supports slash commands, you can also type `/start`, `/change`, `/status`, `/publish` and `/undo`.
