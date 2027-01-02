@@ -15,7 +15,7 @@ You do not review code. You review what must be true. Before building, the agent
 | 2. Criteria | Each approved criterion is tested in a real browser, the way a person would use it | Before the preview |
 | 3. Preview | The same tests run against the preview URL, with its own database | On the preview |
 | 4. Visual | Before and after screenshots on desktop and mobile, for you to approve | Before publishing |
-| 5. Production | A quick test against the live URL. If it fails, Omega rolls back | After publishing |
+| 5. Production | A quick test against the live URL. If it fails, you are told and decide what to do | After publishing |
 
 ## Criteria accumulate
 
@@ -55,7 +55,7 @@ At any moment, `omega status` tells you where each change stands: in progress, v
 - Layer 1: `tsc --noEmit`, lint and `next build`.
 - Layers 2 and 3: each file in `criteria/` maps to a Playwright spec in `tests/criteria/`. The agent writes the spec; Omega requires every criterion line to have at least one matching `test()` by title.
 - Layer 4: Playwright captures affected routes at 1280px and 390px and compares them with production.
-- Layer 5: a smoke test configured in `omega.config.ts`. On failure, `omega undo` runs automatically.
+- Layer 5: a smoke test configured in `omega.config.ts`. On failure, Omega reports it to the agent. It never runs `omega undo` on its own.
 
 ```bash
 omega verify            # layers 1 and 2, locally

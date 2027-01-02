@@ -15,7 +15,7 @@ You describe what you want. Your agent (Claude Code, Codex, Cursor, Gemini CLI o
 - **Context.** The agent always knows what your app is, who it is for, and what was decided before.
 - **Verification.** Every change is tested against what you asked for before you see it.
 - **Preview.** Every change gets its own URL so you can review it before it goes live.
-- **Production.** Shipping is one sentence: "publish it". If something breaks, Omega rolls back.
+- **Production.** Shipping is one sentence: "publish it". If something breaks, Omega tells you and you decide: fix it or undo that change.
 - **History.** Every change is recorded as a pull request in your repository, even if you never look at it.
 
 ## Who it is for
@@ -27,7 +27,7 @@ You do not need to know what Git, a deploy or a database is. If you later bring 
 ## Principles
 
 - **High trust.** The agent works freely because everything it does is verified, previewed and reversible. You trust the system, not the agent.
-- **The agent creates, Omega guarantees.** Creative work is done by the agent. Work that must not fail (branches, verification, deploys, rollbacks) is done by Omega, the same way every time.
+- **The agent creates, Omega guarantees.** Creative work is done by the agent. Work that must not fail (branches, verification, deploys, undo) is done by Omega, the same way every time.
 - **Nothing ships unverified.** No change reaches production without passing the criteria you approved.
 - **Any agent.** The rules live in Omega, not in a specific agent. Switch agents whenever you want.
 - **You own everything.** Your code, your repository, your domain. Host on Vercel, on your own server with Docker, or anywhere else.

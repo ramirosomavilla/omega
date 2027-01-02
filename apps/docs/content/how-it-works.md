@@ -10,7 +10,7 @@ description: The agent writes the code. Omega does everything that must not fail
 | Understands what you ask for | Creates and tracks changes |
 | Proposes acceptance criteria | Verifies every change |
 | Writes code and tests | Publishes previews and production |
-| Explains results in plain language | Rolls back when something fails |
+| Explains results in plain language | Undoes a single change when you ask |
 | | Blocks dangerous actions |
 
 ## The life of a change

@@ -14,7 +14,7 @@ description: What each version of Omega includes.
 ## 0.2: full verification
 
 - Visual layer with before and after screenshots.
-- Production smoke test with automatic rollback.
+- Production smoke test that reports failures.
 - Stale context check in CI.
 - Adapters for Cursor and Gemini CLI.
 

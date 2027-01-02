@@ -39,7 +39,7 @@ The app stays online during the move.
 
 <details class="tech"><summary>Technical details</summary>
 
-Hosting is an adapter with four operations: `build`, `deploy`, `preview` and `rollback`. Adapters in 0.1: `vercel` and `docker`. Planned: `fly`, `railway`, `render`, `coolify`.
+Hosting is an adapter with three operations: `build`, `deploy` and `preview`. Undo is a new deploy of a reverted change, not a host rollback. Adapters in 0.1: `vercel` and `docker`. Planned: `fly`, `railway`, `render`, `coolify`.
 
 The template includes a multi-stage `Dockerfile` using Next.js `standalone` output, and a `compose.yaml` with the app, Postgres and Caddy:
 
